@@ -1,0 +1,209 @@
+
+==============================================================================
+  EMPLOYEE MANAGEMENT SYSTEM  -  JDBC CRUD DEMONSTRATION
+==============================================================================
+  Dialect  : SQLITE   (switch to MYSQL by editing db.properties only)
+  JDBC URL : jdbc:sqlite:data/employees.db
+  Config   : C:\Users\Jane Doe\OneDrive\Desktop\sem5\EmployeeJdbcCrud\db.properties
+  Server   : SQLite 3.46.1 via SQLite JDBC 3.46.1.3
+==============================================================================
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 10
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 1
+
+ADD EMPLOYEE  (press Enter on the employee code to cancel)
+  Employee code (e.g. EMP-2001): EMP-2050
+  Full name: Priya Deshmukh
+  Email: priya@acme.com
+  Department (ENGINEERING, SALES, MARKETING, FINANCE, HR, OPERATIONS, SUPPORT): engineering
+  Designation: Site Reliability Engineer
+  Salary: 104000
+  Hire date (yyyy-MM-dd): 2024-11-04
+  Active? [Y/n]: y
+
+[OK] Inserted. The database generated id 12.
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 12                        |
+| emp_code         | EMP-2050                  |
+| name             | Priya Deshmukh            |
+| email            | priya@acme.com            |
+| department       | ENGINEERING (Engineering) |
+| designation      | Site Reliability Engineer |
+| salary           | 104,000.00  [Senior]      |
+| hire_date        | 2024-11-04                |
+| years of service | 1                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 11
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 6
+
+  Employee id or code to update: EMP-2050
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 12                        |
+| emp_code         | EMP-2050                  |
+| name             | Priya Deshmukh            |
+| email            | priya@acme.com            |
+| department       | ENGINEERING (Engineering) |
+| designation      | Site Reliability Engineer |
+| salary           | 104,000.00  [Senior]      |
+| hire_date        | 2024-11-04                |
+| years of service | 1                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+Press Enter to keep the current value.
+  Employee code [EMP-2050]: 
+  Full name [Priya Deshmukh]: 
+  Email [priya@acme.com]: 
+  Department [ENGINEERING]: 
+  Designation [Site Reliability Engineer]: Lead Site Reliability Engineer
+  Salary [104,000.00]: 121000
+  Hire date [2024-11-04]: 
+  Active [yes] (y/n): 
+
+[OK] Row 12 updated.
++------------------+--------------------------------+
+| FIELD            | VALUE                          |
++------------------+--------------------------------+
+| id               | 12                             |
+| emp_code         | EMP-2050                       |
+| name             | Priya Deshmukh                 |
+| email            | priya@acme.com                 |
+| department       | ENGINEERING (Engineering)      |
+| designation      | Lead Site Reliability Engineer |
+| salary           | 121,000.00  [Senior]           |
+| hire_date        | 2024-11-04                     |
+| years of service | 1                              |
+| active           | yes                            |
++------------------+--------------------------------+
+
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 11
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 7
+
+  Employee id or code to delete: EMP-2050
++------------------+--------------------------------+
+| FIELD            | VALUE                          |
++------------------+--------------------------------+
+| id               | 12                             |
+| emp_code         | EMP-2050                       |
+| name             | Priya Deshmukh                 |
+| email            | priya@acme.com                 |
+| department       | ENGINEERING (Engineering)      |
+| designation      | Lead Site Reliability Engineer |
+| salary           | 121,000.00  [Senior]           |
+| hire_date        | 2024-11-04                     |
+| years of service | 1                              |
+| active           | yes                            |
++------------------+--------------------------------+
+
+  Delete this employee permanently? [y/N]: y
+[OK] Deleted EMP-2050 (id 12).
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 10
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 8
+
+STATISTICS
++-----------------+------------+
+| MEASURE         | VALUE      |
++-----------------+------------+
+| Total employees |         10 |
+| Active          |         10 |
+| Inactive        |          0 |
+| Average salary  |  95,370.00 |
+| Lowest salary   |  51,700.00 |
+| Highest salary  | 165,000.00 |
+| Total payroll   | 953,700.00 |
++-----------------+------------+
+
++------------------+-----------+-------+----------+
+| DEPARTMENT       | HEADCOUNT | SHARE | BAR      |
++------------------+-----------+-------+----------+
+| Engineering      |         3 | 30.0% | ######## |
+| Sales            |         2 | 20.0% | #####    |
+| Finance          |         1 | 10.0% | ###      |
+| Human Resources  |         1 | 10.0% | ###      |
+| Marketing        |         1 | 10.0% | ###      |
+| Operations       |         1 | 10.0% | ###      |
+| Customer Support |         1 | 10.0% | ###      |
++------------------+-----------+-------+----------+
+
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 10
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 5
+
+SEARCH  (press Enter to skip a filter)
+  Text in code, name, email or designation: manager
+  Department (ENGINEERING, SALES, MARKETING, FINANCE, HR, OPERATIONS, SUPPORT): 
+  Minimum salary: 
+  Maximum salary: 
+  Active only? [y/N]: 
+
+Filter: text contains 'manager'
+Matches: 1
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+| ID | CODE     | NAME      | DEPARTMENT  | DESIGNATION         | SALARY     | HIRED      | STATUS |
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+|  2 | EMP-1002 | Diya Nair | Engineering | Engineering Manager | 165,000.00 | 2016-07-04 | active |
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+
+
+------------------------------------------------------------------------------
+  MAIN MENU                                        employees stored: 10
+------------------------------------------------------------------------------
+   1. Add an employee              6. Update an employee
+   2. List all employees           7. Delete an employee
+   3. Find by id                   8. Statistics report
+   4. Find by employee code        9. Department raise (transaction demo)
+   5. Search                       0. Exit
+------------------------------------------------------------------------------
+Choose an option: 0
+
+Goodbye.
+

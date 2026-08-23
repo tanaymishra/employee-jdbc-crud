@@ -1,0 +1,282 @@
+
+==============================================================================
+  EMPLOYEE MANAGEMENT SYSTEM  -  JDBC CRUD DEMONSTRATION
+==============================================================================
+  Dialect  : SQLITE   (switch to MYSQL by editing db.properties only)
+  JDBC URL : jdbc:sqlite:data/employees.db
+  Config   : C:\Users\Jane Doe\OneDrive\Desktop\sem5\EmployeeJdbcCrud\db.properties
+  Server   : SQLite 3.46.1 via SQLite JDBC 3.46.1.3
+==============================================================================
+
+
+==============================================================================
+  STEP 0.  SET UP: start from a known state
+==============================================================================
+  Cleared 0 existing rows (DELETE FROM employee).
+  Inserted 10 demo employees in ONE transaction.
+
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+| ID | CODE     | NAME         | DEPARTMENT       | DESIGNATION           | SALARY     | HIRED      | STATUS |
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+|  1 | EMP-1001 | Aarav Sharma | Engineering      | Sr. Software Engineer | 118,000.00 | 2019-03-11 | active |
+|  2 | EMP-1002 | Diya Nair    | Engineering      | Engineering Manager   | 165,000.00 | 2016-07-04 | active |
+|  3 | EMP-1003 | Rohan Mehta  | Sales            | Account Executive     |  72,000.00 | 2021-01-18 | active |
+|  4 | EMP-1004 | Ishita Rao   | Marketing        | Content Strategist    |  64,000.00 | 2022-09-05 | active |
+|  5 | EMP-1005 | Kabir Singh  | Finance          | Financial Analyst     |  81,000.00 | 2020-04-27 | active |
+|  6 | EMP-1006 | Ananya Iyer  | Human Resources  | HR Business Partner   |  69,000.00 | 2018-11-12 | active |
+|  7 | EMP-1007 | Vikram Bose  | Operations       | Operations Lead       |  93,000.00 | 2017-06-02 | active |
+|  8 | EMP-1008 | Meera Pillai | Customer Support | Support Specialist    |  47,000.00 | 2023-02-20 | active |
+|  9 | EMP-1009 | Arjun Verma  | Engineering      | Software Engineer     |  88,000.00 | 2022-08-15 | active |
+| 10 | EMP-1010 | Sneha Nayar  | Sales            | Sales Director        | 152,000.00 | 2015-10-01 | active |
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+
+
+==============================================================================
+  STEP 1.  CREATE: INSERT ... VALUES (?, ?, ...) with getGeneratedKeys()
+==============================================================================
+  Before insert, the in-memory record has id 0 (unsaved).
+  After insert, the database assigned id 11.
+
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 11                        |
+| emp_code         | EMP-2001                  |
+| name             | Nikhil Menon              |
+| email            | nikhil@acme.com           |
+| department       | ENGINEERING (Engineering) |
+| designation      | Database Engineer         |
+| salary           | 97,500.00  [Senior]       |
+| hire_date        | 2024-05-06                |
+| years of service | 2                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+  Row count is now 11.
+
+==============================================================================
+  STEP 2.  READ: SELECT by primary key, by business key, and filtered
+==============================================================================
+  a) findById(1)
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 1                         |
+| emp_code         | EMP-1001                  |
+| name             | Aarav Sharma              |
+| email            | aarav@acme.com            |
+| department       | ENGINEERING (Engineering) |
+| designation      | Sr. Software Engineer     |
+| salary           | 118,000.00  [Senior]      |
+| hire_date        | 2019-03-11                |
+| years of service | 7                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+  b) findByEmpCode("EMP-2001")
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 11                        |
+| emp_code         | EMP-2001                  |
+| name             | Nikhil Menon              |
+| email            | nikhil@acme.com           |
+| department       | ENGINEERING (Engineering) |
+| designation      | Database Engineer         |
+| salary           | 97,500.00  [Senior]       |
+| hire_date        | 2024-05-06                |
+| years of service | 2                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+  c) findById(9999) for a row that does not exist
+     result: null (no such employee)
+
+  d) search: department = ENGINEERING
++----+----------+--------------+-------------+-----------------------+------------+------------+--------+
+| ID | CODE     | NAME         | DEPARTMENT  | DESIGNATION           | SALARY     | HIRED      | STATUS |
++----+----------+--------------+-------------+-----------------------+------------+------------+--------+
+|  1 | EMP-1001 | Aarav Sharma | Engineering | Sr. Software Engineer | 118,000.00 | 2019-03-11 | active |
+|  9 | EMP-1009 | Arjun Verma  | Engineering | Software Engineer     |  88,000.00 | 2022-08-15 | active |
+|  2 | EMP-1002 | Diya Nair    | Engineering | Engineering Manager   | 165,000.00 | 2016-07-04 | active |
+| 11 | EMP-2001 | Nikhil Menon | Engineering | Database Engineer     |  97,500.00 | 2024-05-06 | active |
++----+----------+--------------+-------------+-----------------------+------------+------------+--------+
+
+  e) search: salary >= 70000.00 AND salary <= 100000.00
++----+----------+--------------+-------------+-------------------+-----------+------------+--------+
+| ID | CODE     | NAME         | DEPARTMENT  | DESIGNATION       | SALARY    | HIRED      | STATUS |
++----+----------+--------------+-------------+-------------------+-----------+------------+--------+
+|  9 | EMP-1009 | Arjun Verma  | Engineering | Software Engineer | 88,000.00 | 2022-08-15 | active |
+|  5 | EMP-1005 | Kabir Singh  | Finance     | Financial Analyst | 81,000.00 | 2020-04-27 | active |
+| 11 | EMP-2001 | Nikhil Menon | Engineering | Database Engineer | 97,500.00 | 2024-05-06 | active |
+|  3 | EMP-1003 | Rohan Mehta  | Sales       | Account Executive | 72,000.00 | 2021-01-18 | active |
+|  7 | EMP-1007 | Vikram Bose  | Operations  | Operations Lead   | 93,000.00 | 2017-06-02 | active |
++----+----------+--------------+-------------+-------------------+-----------+------------+--------+
+
+  f) search: text contains 'manager'
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+| ID | CODE     | NAME      | DEPARTMENT  | DESIGNATION         | SALARY     | HIRED      | STATUS |
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+|  2 | EMP-1002 | Diya Nair | Engineering | Engineering Manager | 165,000.00 | 2016-07-04 | active |
++----+----------+-----------+-------------+---------------------+------------+------------+--------+
+
+  g) search: text contains ''; DROP TABLE employee; --'
+     The keyword is bound to a '?' placeholder, so it is searched for
+     literally rather than executed.
+     matches: 0, table still holds 11 rows.
+
+==============================================================================
+  STEP 3.  UPDATE: UPDATE employee SET ... WHERE id = ?
+==============================================================================
+  Before:
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 11                        |
+| emp_code         | EMP-2001                  |
+| name             | Nikhil Menon              |
+| email            | nikhil@acme.com           |
+| department       | ENGINEERING (Engineering) |
+| designation      | Database Engineer         |
+| salary           | 97,500.00  [Senior]       |
+| hire_date        | 2024-05-06                |
+| years of service | 2                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+  After a promotion (designation and salary changed):
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 11                        |
+| emp_code         | EMP-2001                  |
+| name             | Nikhil Menon              |
+| email            | nikhil@acme.com           |
+| department       | ENGINEERING (Engineering) |
+| designation      | Senior Database Engineer  |
+| salary           | 112,000.00  [Senior]      |
+| hire_date        | 2024-05-06                |
+| years of service | 2                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+  Read straight back from the database to prove it was persisted:
++------------------+---------------------------+
+| FIELD            | VALUE                     |
++------------------+---------------------------+
+| id               | 11                        |
+| emp_code         | EMP-2001                  |
+| name             | Nikhil Menon              |
+| email            | nikhil@acme.com           |
+| department       | ENGINEERING (Engineering) |
+| designation      | Senior Database Engineer  |
+| salary           | 112,000.00  [Senior]      |
+| hire_date        | 2024-05-06                |
+| years of service | 2                         |
+| active           | yes                       |
++------------------+---------------------------+
+
+
+==============================================================================
+  STEP 4.  TRANSACTIONS: setAutoCommit(false), commit() and rollback()
+==============================================================================
+  a) A batch insert where the LAST row duplicates an existing employee code.
+     Rows before the attempt: 11
+     Rejected before any SQL ran, by the service uniqueness check:
+       [2] empCode: Employee code EMP-1001 is already in use.
+     Rows after the attempt: 11 (unchanged).
+     Note: the UNIQUE constraint in the database is the real guarantee. If a
+     duplicate did reach JdbcEmployeeDao.insertAll, the whole batch would be
+     rolled back, which the test suite exercises directly.
+
+  b) A department raise that fits under the ceiling: expect COMMIT.
+     SUPPORT salaries: EMP-1008=47,000.00
+     applyRaise(SUPPORT, 10%, ceiling 200000) updated 1 row(s).
+     SUPPORT salaries: EMP-1008=51,700.00
+
+  c) The same call with a ceiling the raise would break: expect ROLLBACK.
+     SALES salaries: EMP-1003=72,000.00, EMP-1010=152,000.00
+     applyRaise(SALES, 25%, ceiling 100000) updated 0 row(s).
+     The UPDATE statements ran, the verification query failed, and the whole
+     transaction was rolled back. Salaries are untouched:
+     SALES salaries: EMP-1003=72,000.00, EMP-1010=152,000.00
+
+==============================================================================
+  STEP 5.  VALIDATION: every problem reported at once
+==============================================================================
+  Attempting to add a record with six bad fields at once.
+  [VALIDATION FAILED] 6 problems:
++-------------+----------------------------------------------------------------+
+| FIELD       | PROBLEM                                                        |
++-------------+----------------------------------------------------------------+
+| empCode     | Employee code should look like EMP-1001: letters, then digits. |
+| name        | Name must be between 2 and 120 characters.                     |
+| email       | Email looks invalid, expected something like name@acme.com.    |
+| designation | Designation must be between 2 and 80 characters.               |
+| salary      | Salary must be greater than zero.                              |
+| hireDate    | Hire date cannot be in the future.                             |
++-------------+----------------------------------------------------------------+
+
+  Row count is still 11.
+
+==============================================================================
+  STEP 6.  DELETE: DELETE FROM employee WHERE id = ?
+==============================================================================
+  Deleting EMP-2001 (id 11).
+  Rows before: 11
+  delete(11) returned true.
+  Rows after: 10
+  findById(11) now returns null.
+
+  Deleting an id that does not exist returns false rather than throwing:
+  delete(9999) returned false.
+
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+| ID | CODE     | NAME         | DEPARTMENT       | DESIGNATION           | SALARY     | HIRED      | STATUS |
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+|  1 | EMP-1001 | Aarav Sharma | Engineering      | Sr. Software Engineer | 118,000.00 | 2019-03-11 | active |
+|  2 | EMP-1002 | Diya Nair    | Engineering      | Engineering Manager   | 165,000.00 | 2016-07-04 | active |
+|  3 | EMP-1003 | Rohan Mehta  | Sales            | Account Executive     |  72,000.00 | 2021-01-18 | active |
+|  4 | EMP-1004 | Ishita Rao   | Marketing        | Content Strategist    |  64,000.00 | 2022-09-05 | active |
+|  5 | EMP-1005 | Kabir Singh  | Finance          | Financial Analyst     |  81,000.00 | 2020-04-27 | active |
+|  6 | EMP-1006 | Ananya Iyer  | Human Resources  | HR Business Partner   |  69,000.00 | 2018-11-12 | active |
+|  7 | EMP-1007 | Vikram Bose  | Operations       | Operations Lead       |  93,000.00 | 2017-06-02 | active |
+|  8 | EMP-1008 | Meera Pillai | Customer Support | Support Specialist    |  51,700.00 | 2023-02-20 | active |
+|  9 | EMP-1009 | Arjun Verma  | Engineering      | Software Engineer     |  88,000.00 | 2022-08-15 | active |
+| 10 | EMP-1010 | Sneha Nayar  | Sales            | Sales Director        | 152,000.00 | 2015-10-01 | active |
++----+----------+--------------+------------------+-----------------------+------------+------------+--------+
+
+
+==============================================================================
+  STEP 7.  AGGREGATE REPORT: COUNT, AVG, MIN, MAX and GROUP BY, computed in SQL
+==============================================================================
+STATISTICS
++-----------------+------------+
+| MEASURE         | VALUE      |
++-----------------+------------+
+| Total employees |         10 |
+| Active          |         10 |
+| Inactive        |          0 |
+| Average salary  |  95,370.00 |
+| Lowest salary   |  51,700.00 |
+| Highest salary  | 165,000.00 |
+| Total payroll   | 953,700.00 |
++-----------------+------------+
+
++------------------+-----------+-------+----------+
+| DEPARTMENT       | HEADCOUNT | SHARE | BAR      |
++------------------+-----------+-------+----------+
+| Engineering      |         3 | 30.0% | ######## |
+| Sales            |         2 | 20.0% | #####    |
+| Finance          |         1 | 10.0% | ###      |
+| Human Resources  |         1 | 10.0% | ###      |
+| Marketing        |         1 | 10.0% | ###      |
+| Operations       |         1 | 10.0% | ###      |
+| Customer Support |         1 | 10.0% | ###      |
++------------------+-----------+-------+----------+
+
+
+==============================================================================
+  DEMO COMPLETE. Run 'run.bat' with no arguments for the interactive menu,
+  or 'run.bat --dump' to inspect the database itself.
+==============================================================================
